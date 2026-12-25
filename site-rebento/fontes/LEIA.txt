@@ -1,0 +1,2 @@
+Coloque aqui a fonte da marca com o nome exato Rebento.otf, Rebento.ttf ou Rebento.woff2.
+O site passa a usá-la sozinho no nome "rebento".

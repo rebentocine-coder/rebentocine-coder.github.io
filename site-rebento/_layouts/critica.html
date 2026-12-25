@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="leitura">
+  <header>
+    <h1>{{ page.title }}</h1>
+    {% if page.filme %}<p class="ficha">{% include ficha.html p=page %}</p>{% endif %}
+    <p class="autoria">{% if page.autor and page.autor != "" %}Por {{ page.autor }}, {% endif %}{% include data.html d=page.date %}</p>
+  </header>
+  {% if page.capa and page.capa != "" %}<figure class="capa"><img src="{{ page.capa | prepend: '/imagens/' | relative_url }}" alt="{{ page.descricao_capa | escape }}">{% if page.credito_capa and page.credito_capa != "" %}<figcaption>{{ page.credito_capa }}</figcaption>{% endif %}</figure>{% endif %}
+  <div class="texto">{{ content }}</div>
+  <p class="voltar"><a href="{{ '/criticas/' | relative_url }}">Ver todas as críticas</a></p>
+</article>
