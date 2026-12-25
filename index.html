@@ -5,6 +5,7 @@ layout: default
   <h1><span class="so-leitor">{{ site.title }}</span>{% include abertura.svg %}</h1>
   <p class="slogan">{{ site.slogan }}</p>
 </section>
+{% assign curso = site.pages | where: "url", "/curso/" | first %}{% if curso %}
 <section class="curso">
   {% include simbolo.svg %}
   <div>
@@ -13,6 +14,7 @@ layout: default
     <a class="botao" href="{{ '/curso/' | relative_url }}">Conhecer o curso</a>
   </div>
 </section>
+{% endif %}
 <section class="faixa">
   <h2>Críticas</h2>
   {% if site.posts.size > 0 %}{% include lista.html posts=site.posts limite=4 %}

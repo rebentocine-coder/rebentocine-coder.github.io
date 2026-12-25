@@ -36,3 +36,7 @@ O crédito vai no arquivo da crítica, em `credito=""`.
 
 ## Versões em inglês
 Ficam na pasta `ingles`.
+
+## Curso escondido
+Para a página do curso voltar, abra `curso.md` e troque `published: false` por `published: true`.
+O link no menu, o bloco verde do início e a menção no Sobre voltam juntos.

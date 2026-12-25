@@ -2,6 +2,7 @@
 layout: pagina
 title: "Cinemas da Terra"
 permalink: /curso/
+published: false   # troque por true para o curso voltar ao site inteiro
 ---
 
 *Cinemas da Terra* é o curso de Rebento, voltado a jovens e adultos cinéfilos e a quem é ligado à ecologia.

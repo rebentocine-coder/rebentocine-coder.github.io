@@ -24,7 +24,7 @@
   {% unless page.url == "/" %}<a class="marca" href="{{ '/' | relative_url }}"><img src="{{ '/imagens/logo.svg' | relative_url }}" alt="{{ site.title }}, página inicial" width="878" height="332"></a>{% endunless %}
   <nav aria-label="Principal">
     <a href="{{ '/criticas/' | relative_url }}"{% if page.layout == "critica" or page.url == "/criticas/" %} aria-current="page"{% endif %}>Críticas</a>
-    <a href="{{ '/curso/' | relative_url }}"{% if page.url == "/curso/" %} aria-current="page"{% endif %}>Curso</a>
+    {% assign curso = site.pages | where: "url", "/curso/" | first %}{% if curso %}<a href="{{ '/curso/' | relative_url }}"{% if page.url == "/curso/" %} aria-current="page"{% endif %}>Curso</a>{% endif %}
     <a href="{{ '/sobre/' | relative_url }}"{% if page.url == "/sobre/" %} aria-current="page"{% endif %}>Sobre</a>
   </nav>
 </header>

@@ -4,7 +4,7 @@ title: "Sobre"
 permalink: /sobre/
 ---
 
-Rebento é uma plataforma independente de estudos sobre cinema e audiovisual. Aqui ficam críticas, projetos e o curso [Cinemas da Terra](/curso/).
+Rebento é uma plataforma independente de estudos sobre cinema e audiovisual. {% assign curso = site.pages | where: "url", "/curso/" | first %}{% if curso %}Aqui ficam críticas, projetos e o curso [Cinemas da Terra](/curso/).{% else %}Aqui ficam críticas e projetos.{% endif %}
 
 Nossa missão é descolonizar o cinema e valorizar o cinema nacional.
 
