@@ -18,3 +18,11 @@ Se usar aspas dentro de um título, escreva aspas simples: `"O 'novo' cinema"`.
 - Texto da página Sobre: `sobre.md`
 - Página do curso: `curso.md`
 - Cores: primeiras linhas de `estilo.css`
+- Logos: pasta `imagens` (`logo.svg`, `logo-creme.svg`, `simbolo.svg`, `icone.svg`)
+- Fonte da marca: `fontes/Rebento.woff2`
+
+## Formatar o texto da crítica
+- `*itálico*`, `**negrito**`
+- `## Subtítulo`
+- `> Citação`
+- `[texto do link](https://endereco.com)`

@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<section class="broto">
+  <div class="ceu">
+    <h1><span class="so-leitor">{{ site.title }}</span>
+    <svg id="nome" viewBox="0 0 400 78" aria-hidden="true"><text x="0" y="78" font-size="100">{{ site.title | downcase }}</text></svg></h1>
+  </div>
+  <div class="terra">
+    {% include raizes.svg %}
+    <p class="slogan">{{ site.slogan }}</p>
+  </div>
+</section>
+<section class="faixa">
+  <h2>Críticas</h2>
+  {% if site.posts.size > 0 %}{% include lista.html posts=site.posts limite=4 %}
+  {% if site.posts.size > 4 %}<p class="voltar"><a href="{{ '/criticas/' | relative_url }}">Ver todas as críticas</a></p>{% endif %}
+  {% else %}<p>As primeiras críticas saem em breve.</p>{% endif %}
+</section>
+<section class="curso">
+  <div>
+    <h2>Cinemas da Terra</h2>
+    <p>O novo curso de Rebento, para cinéfilos e para quem é ligado à ecologia.</p>
+    <a class="botao" href="{{ '/curso/' | relative_url }}">Conhecer o curso</a>
+  </div>
+</section>
+<script>
+/* Ajusta o nome à largura da tela, com qualquer fonte */
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){
+  var s=document.getElementById('nome'),b=s.querySelector('text').getBBox();
+  s.setAttribute('viewBox',b.x+' 0 '+b.width+' 78');
+});
+</script>

@@ -1,11 +1,4 @@
-{%- assign logo = site.static_files | where: "path", "/imagens/logo.png" | first -%}
-{%- assign logosvg = site.static_files | where: "path", "/imagens/logo.svg" | first -%}
-{%- if logosvg -%}{%- assign logo = logosvg -%}{%- endif -%}
-{%- assign f1 = site.static_files | where: "path", "/fontes/Rebento.otf" | first -%}
-{%- assign f2 = site.static_files | where: "path", "/fontes/Rebento.ttf" | first -%}
-{%- assign f3 = site.static_files | where: "path", "/fontes/Rebento.woff2" | first -%}
-{%- if f3 -%}{%- assign fonte = f3 -%}{%- elsif f1 -%}{%- assign fonte = f1 -%}{%- else -%}{%- assign fonte = f2 -%}{%- endif -%}
-{%- assign resumo = page.resumo | default: site.descricao -%}
+{%- assign resumo = page.resumo | default: page.subtitulo | default: site.descricao -%}
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -16,16 +9,17 @@
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
 <meta property="og:description" content="{{ resumo | escape }}">
 <meta property="og:locale" content="pt_BR">
-{% if page.capa and page.capa != "" and site.url != "" %}<meta property="og:image" content="{{ page.capa | prepend: '/imagens/' | absolute_url }}">{% endif %}
+{% if page.capa and page.capa != "" %}{% assign social = page.capa %}{% else %}{% assign social = "compartilhar.png" %}{% endif %}<meta property="og:image" content="{{ social | prepend: '/imagens/' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#802B1A">
-{% if logo %}<link rel="icon" href="{{ logo.path | relative_url }}">{% endif %}
+<link rel="icon" href="{{ '/imagens/icone.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/imagens/icone.png' | relative_url }}">
 <link rel="stylesheet" href="{{ '/estilo.css' | relative_url }}">
-{% if fonte %}<style>@font-face{font-family:"Rebento";src:url("{{ fonte.path | relative_url }}");font-display:swap}</style>{% endif %}
 </head>
-<body class="{% if page.url == "/" %}inicio{% unless logo %} sem-logo{% endunless %}{% endif %}">
+<body class="{% if page.url == "/" %}inicio{% endif %}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
-  <a class="marca" href="{{ '/' | relative_url }}">{% if logo %}<img src="{{ logo.path | relative_url }}" alt="{{ site.title }}">{% else %}{{ site.title | downcase }}{% endif %}</a>
+  {% unless page.url == "/" %}<a class="marca" href="{{ '/' | relative_url }}"><img src="{{ '/imagens/logo.svg' | relative_url }}" alt="{{ site.title }}, página inicial" width="878" height="332"></a>{% endunless %}
   <nav aria-label="Principal">
     <a href="{{ '/criticas/' | relative_url }}"{% if page.url contains "/criticas/" %} aria-current="page"{% endif %}>Críticas</a>
     <a href="{{ '/curso/' | relative_url }}"{% if page.url == "/curso/" %} aria-current="page"{% endif %}>Curso</a>
@@ -36,7 +30,7 @@
 {{ content }}
 </main>
 <footer class="rodape">
-  <p class="rodape-marca">{{ site.title | downcase }}</p>
+  <img src="{{ '/imagens/logo-creme.svg' | relative_url }}" alt="{{ site.title }}" width="878" height="332">
   <p>{{ site.slogan }}</p>
   {% if site.instagram != "" or site.telegram != "" or site.email != "" %}<ul>
     {% if site.instagram != "" %}<li><a href="{{ site.instagram }}">Instagram</a></li>{% endif %}

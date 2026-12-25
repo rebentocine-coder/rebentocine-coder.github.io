@@ -1,0 +1,2 @@
+{%- assign p = include.p -%}
+{%- if p.filme -%}<cite>{{ p.filme }}</cite>{% if p.direcao %}, de {{ p.direcao }}{% endif %}{% if p.pais or p.ano %} ({{ p.pais }}{% if p.pais and p.ano %}, {% endif %}{{ p.ano }}){% endif %}{%- endif -%}

@@ -1,0 +1,91 @@
+/* CORES DA MARCA: troque os códigos aqui para mudar o site inteiro */
+:root{
+  --terra:#802B1A;
+  --creme:#FFF0CF;
+  --casca:#38231C;
+  --mata:#2C4024;
+  --nevoa:#F8F7FC;
+  --margem:clamp(1.25rem,5vw,5rem);
+}
+@font-face{font-family:"Young Serif";src:url("fontes/titulos.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya";src:url("fontes/texto.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Alegreya";src:url("fontes/texto-italico.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url("fontes/menu.woff2") format("woff2");font-weight:500;font-display:swap}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--nevoa);color:var(--casca);font:400 1.25rem/1.6 "Alegreya",Georgia,serif;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--terra);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+img{max-width:100%;display:block}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pular{position:absolute;left:-999px;background:var(--casca);color:var(--creme);padding:.5rem 1rem;z-index:9}
+.pular:focus{left:1rem;top:1rem}
+
+.topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 2rem;padding:1.4rem var(--margem)}
+.marca{font:400 1.9rem/1 "Rebento","Young Serif",Georgia,serif;text-decoration:none}
+.marca img{height:3.2rem;width:auto}
+.topo nav{display:flex;gap:1.6rem;font:500 1.2rem/1 "Alegreya Sans",sans-serif}
+.topo nav a{text-decoration:none;color:var(--casca);padding:.5rem 0}
+.topo nav a:hover,.topo nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--terra);text-decoration-thickness:3px;text-underline-offset:.4em}
+.inicio .topo{background:var(--creme)}
+.sem-logo .marca{display:none}
+.sem-logo .topo{justify-content:flex-end}
+
+/* Abertura: o nome brota da linha do chão */
+.ceu{background:var(--creme);color:var(--terra);padding:clamp(3.5rem,11vh,8rem) var(--margem) 0}
+#nome{display:block;width:100%;height:auto;overflow:visible;fill:currentColor;font-family:"Rebento","Young Serif",Georgia,serif}
+.terra{position:relative;background:var(--terra);color:var(--creme);height:clamp(20rem,52vh,34rem);overflow:hidden}
+.raizes{position:absolute;inset:0;width:100%;height:100%}
+.raizes path{stroke-dasharray:1;animation:crescer .9s ease-out var(--t) both}
+@keyframes crescer{from{stroke-dashoffset:1;opacity:0}10%{opacity:1}to{stroke-dashoffset:0}}
+.slogan{position:absolute;left:0;bottom:0;margin:0;padding:.9rem 1.6rem .9rem var(--margem);background:var(--terra);font:400 clamp(1.6rem,3.6vw,3rem)/1.1 "Young Serif",Georgia,serif}
+
+.faixa{padding:clamp(3.5rem,8vw,7rem) var(--margem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:2rem 3rem}
+.faixa>h1,.faixa>h2{font-size:clamp(2.2rem,4vw,3.4rem);color:var(--terra)}
+.faixa>:not(h1):not(h2){grid-column:2}
+.lista{list-style:none;margin:0;padding:0}
+.lista li+li{border-top:1px solid color-mix(in srgb,var(--casca) 30%,transparent);margin-top:2.2rem;padding-top:2.2rem}
+.lista a{display:flex;gap:2rem;color:inherit;text-decoration:none}
+.lista img{width:38%;aspect-ratio:16/10;object-fit:cover;flex:none}
+.lista h3{font-size:clamp(1.5rem,2.4vw,2.1rem)}
+.lista a:hover h3{text-decoration:underline;text-decoration-color:var(--terra);text-decoration-thickness:3px}
+.lista p{margin:.5rem 0 0;max-width:38em}
+.ficha{color:var(--terra)}
+
+.curso{background:var(--mata);color:var(--creme);padding:clamp(4rem,10vw,8rem) var(--margem)}
+.curso h2{font-size:clamp(2.6rem,8vw,7rem);line-height:1}
+.curso p{font-size:1.45rem;margin:1.2rem 0 2rem}
+.botao{display:inline-block;background:var(--terra);color:var(--creme);font:500 1.2rem/1 "Alegreya Sans",sans-serif;padding:1rem 1.5rem;text-decoration:none}
+.curso .botao{background:var(--creme);color:var(--mata)}
+.botao:hover{text-decoration:underline}
+
+.leitura{max-width:42rem;margin:0 auto;padding:clamp(2.5rem,7vw,6rem) 1.25rem}
+.leitura h1{font-size:clamp(2.3rem,6vw,4rem);color:var(--terra)}
+.leitura header p{margin:1rem 0 0}
+.leitura header .ficha{font-size:1.4rem}
+.autoria{font-size:1.1rem}
+.capa{margin:2.5rem 0 0}
+figcaption{font-size:1rem;margin-top:.5rem}
+.texto{margin-top:2.5rem;overflow-wrap:break-word}
+.texto h2{font-size:1.8rem;margin:2.5rem 0 .8rem}
+.texto h3{font-size:1.4rem;margin:2rem 0 .6rem}
+.texto blockquote{margin:2rem 0;padding-left:1.5rem;border-left:4px solid var(--mata);color:var(--mata);font-size:1.45rem;font-style:italic}
+.texto iframe{width:100%;aspect-ratio:16/9;height:auto;border:0}
+
+.rodape{background:var(--casca);color:var(--creme);padding:2.5rem var(--margem);display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 2rem}
+.rodape p{margin:0}
+.rodape-marca{font:400 2rem/1 "Rebento","Young Serif",Georgia,serif}
+.rodape ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0 0 0 auto;padding:0}
+.rodape a{color:inherit}
+
+@media(max-width:720px){
+  .faixa{grid-template-columns:minmax(0,1fr)}
+  .faixa>:not(h1):not(h2){grid-column:1}
+  .lista a{flex-direction:column;gap:1rem}
+  .lista img{width:100%}
+  .rodape ul{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.raizes path{animation:none}}

@@ -1,0 +1,2 @@
+Coloque aqui as imagens das críticas e o logo, com o nome exato logo.png ou logo.svg.
+O logo aparece sozinho no topo do site.

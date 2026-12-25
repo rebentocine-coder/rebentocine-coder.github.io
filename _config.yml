@@ -6,7 +6,7 @@ slogan: "Germinações em cinema"
 descricao: "Rebento é uma plataforma independente de estudos sobre cinema e audiovisual."
 
 # Cole os links completos. Enquanto estiverem vazios, não aparecem no site.
-instagram: ""
+instagram: "https://www.instagram.com/rebentocine/"
 telegram: ""
 email: ""
 
@@ -14,7 +14,7 @@ email: ""
 link_inscricao: ""
 
 # Seu domínio, com https:// na frente. Exemplo: "https://www.seudominio.com.br"
-url: ""
+url: "https://www.rebentocine.com.br"
 
 # Daqui para baixo não precisa mexer.
 lang: pt-BR
