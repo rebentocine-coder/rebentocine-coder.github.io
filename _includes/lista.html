@@ -1,0 +1,8 @@
+<ul class="lista">
+{% for p in include.posts limit: include.limite %}<li><a href="{{ p.url | relative_url }}">
+  {% if p.capa and p.capa != "" %}<img src="{{ p.capa | prepend: '/imagens/' | relative_url }}" alt="" loading="lazy">{% endif %}
+  <div><h3>{{ p.title }}</h3>
+  {% if p.filme %}<p class="ficha">{% include ficha.html p=p %}</p>{% endif %}
+  {% if p.resumo %}<p>{{ p.resumo }}</p>{% endif %}</div>
+</a></li>{% endfor %}
+</ul>

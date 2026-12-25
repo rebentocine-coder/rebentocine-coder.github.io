@@ -1,0 +1,20 @@
+# Site da Rebento
+
+## Publicar uma crítica
+1. Abra o arquivo `MODELO-critica.md` e copie todo o conteúdo.
+2. Entre na pasta `_posts` e clique em **Add file > Create new file**.
+3. Dê o nome no formato `2027-01-15-nome-do-filme.md`: data, hífens, sem acentos nem espaços.
+4. Cole o modelo, troque os textos entre aspas e escreva a crítica embaixo.
+5. Clique em **Commit changes**. A página entra no ar em até 10 minutos.
+
+Se usar aspas dentro de um título, escreva aspas simples: `"O 'novo' cinema"`.
+
+## Pôr uma imagem na crítica
+1. Entre na pasta `imagens` e use **Add file > Upload files**. Nome sem acentos nem espaços.
+2. Na crítica, escreva o nome do arquivo em `capa`, por exemplo `capa: "filme.jpg"`.
+
+## Onde mudar cada coisa
+- Slogan, Instagram, Telegram, link de inscrição: `_config.yml`
+- Texto da página Sobre: `sobre.md`
+- Página do curso: `curso.md`
+- Cores: primeiras linhas de `estilo.css`
