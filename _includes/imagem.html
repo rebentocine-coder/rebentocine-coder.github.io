@@ -1,0 +1,1 @@
+{%- include achar.html nome=include.nome -%}{%- if achado -%}<figure class="{{ include.classe | default: "foto" }}"><img src="{{ achado | relative_url }}" alt="{{ include.descricao | escape }}" loading="lazy">{%- if include.credito and include.credito != "" -%}<figcaption>{{ include.credito }}</figcaption>{%- endif -%}</figure>{%- endif -%}

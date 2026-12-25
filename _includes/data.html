@@ -1,3 +1,4 @@
+{%- if include.lang == "en" -%}<time datetime="{{ include.d | date: '%Y-%m-%d' }}">{{ include.d | date: "%B %-d, %Y" }}</time>{%- else -%}
 {%- assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," -%}
 {%- assign m = include.d | date: "%-m" | minus: 1 -%}
-<time datetime="{{ include.d | date: '%Y-%m-%d' }}">{{ include.d | date: "%-d" }} de {{ meses[m] }} de {{ include.d | date: "%Y" }}</time>
+<time datetime="{{ include.d | date: '%Y-%m-%d' }}">{{ include.d | date: "%-d" }} de {{ meses[m] }} de {{ include.d | date: "%Y" }}</time>{%- endif -%}

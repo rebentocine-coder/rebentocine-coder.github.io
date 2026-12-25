@@ -26,3 +26,13 @@ Se usar aspas dentro de um título, escreva aspas simples: `"O 'novo' cinema"`.
 - `## Subtítulo`
 - `> Citação`
 - `[texto do link](https://endereco.com)`
+
+## Imagens das críticas e foto do Sobre
+Envie para a pasta `imagens` com estes nomes exatos (`.jpg`, `.png` ou `.webp`). Elas aparecem sozinhas:
+- `a-cronologia-da-agua`, `nosso-segredo`, `vicentina-pede-desculpas`, `se-eu-fosse-vivo`
+- `iakima` (foto da página Sobre)
+
+O crédito vai no arquivo da crítica, em `credito=""`.
+
+## Versões em inglês
+Ficam na pasta `ingles`.

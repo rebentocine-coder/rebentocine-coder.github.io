@@ -8,8 +8,10 @@
 <meta name="description" content="{{ resumo | escape }}">
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
 <meta property="og:description" content="{{ resumo | escape }}">
-<meta property="og:locale" content="pt_BR">
-{% if page.capa and page.capa != "" %}{% assign social = page.capa %}{% else %}{% assign social = "compartilhar.png" %}{% endif %}<meta property="og:image" content="{{ social | prepend: '/imagens/' | absolute_url }}">
+<meta property="og:locale" content="{% if page.lang == "en" %}en_US{% else %}pt_BR{% endif %}">
+{% if page.traducao %}<link rel="alternate" hreflang="{% if page.lang == "en" %}pt-BR{% else %}en{% endif %}" href="{{ page.traducao | absolute_url }}">
+<link rel="alternate" hreflang="{% if page.lang == "en" %}en{% else %}pt-BR{% endif %}" href="{{ page.url | absolute_url }}">{% endif %}
+{% include achar.html nome=page.imagem_lista %}{% if page.capa and page.capa != "" %}{% assign social = page.capa | prepend: "/imagens/" %}{% else %}{% assign social = achado | default: "/imagens/compartilhar.png" %}{% endif %}<meta property="og:image" content="{{ social | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#802B1A">
 <link rel="icon" href="{{ '/imagens/icone.svg' | relative_url }}" type="image/svg+xml">
@@ -21,7 +23,7 @@
 <header class="topo">
   {% unless page.url == "/" %}<a class="marca" href="{{ '/' | relative_url }}"><img src="{{ '/imagens/logo.svg' | relative_url }}" alt="{{ site.title }}, página inicial" width="878" height="332"></a>{% endunless %}
   <nav aria-label="Principal">
-    <a href="{{ '/criticas/' | relative_url }}"{% if page.url contains "/criticas/" %} aria-current="page"{% endif %}>Críticas</a>
+    <a href="{{ '/criticas/' | relative_url }}"{% if page.layout == "critica" or page.url == "/criticas/" %} aria-current="page"{% endif %}>Críticas</a>
     <a href="{{ '/curso/' | relative_url }}"{% if page.url == "/curso/" %} aria-current="page"{% endif %}>Curso</a>
     <a href="{{ '/sobre/' | relative_url }}"{% if page.url == "/sobre/" %} aria-current="page"{% endif %}>Sobre</a>
   </nav>

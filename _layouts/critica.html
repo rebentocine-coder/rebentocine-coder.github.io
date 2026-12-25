@@ -1,16 +1,17 @@
 ---
 layout: default
 ---
-<article class="leitura">
+<article class="leitura"{% if page.lang == "en" %} lang="en"{% endif %}>
   <header>
-    <h1>{{ page.title }}</h1>
+    <h1{% if page.title.size > 45 %} class="longo"{% endif %}>{{ page.title }}</h1>
     {% if page.subtitulo and page.subtitulo != "" %}<p class="subtitulo">{{ page.subtitulo }}</p>{% endif %}
-    {% if page.filmes %}<ul class="ficha">{% for f in page.filmes %}<li><cite>{{ f.nome }}</cite>{% if f.direcao %}, de {{ f.direcao }}{% endif %}{% if f.ano %} ({{ f.ano }}){% endif %}</li>{% endfor %}</ul>
+    {% if page.filmes %}<ul class="ficha">{% for f in page.filmes %}<li><cite>{{ f.nome }}</cite>{% if f.direcao %}, {% if page.lang == "en" %}by{% else %}de{% endif %} {{ f.direcao }}{% endif %}{% if f.ano %} ({{ f.ano }}){% endif %}</li>{% endfor %}</ul>
     {% elsif page.filme %}<p class="ficha">{% include ficha.html p=page %}</p>{% endif %}
-    <p class="autoria">{% if page.autor and page.autor != "" %}Por {{ page.autor }}, {% endif %}{% include data.html d=page.date %}</p>
+    <p class="autoria">{% if page.autor and page.autor != "" %}{% if page.lang == "en" %}By{% else %}Por{% endif %} {{ page.autor }}, {% endif %}{% include data.html d=page.date lang=page.lang %}</p>
+    {% if page.traducao %}<p class="traducao">{% if page.lang == "en" %}<a href="{{ page.traducao | relative_url }}" lang="pt-BR" hreflang="pt-BR">Ler em português</a>{% else %}<a href="{{ page.traducao | relative_url }}" lang="en" hreflang="en">Read in English</a>{% endif %}</p>{% endif %}
   </header>
   {% if page.capa and page.capa != "" %}<figure class="capa"><img src="{{ page.capa | prepend: '/imagens/' | relative_url }}" alt="{{ page.descricao_capa | escape }}">{% if page.credito_capa and page.credito_capa != "" %}<figcaption>{{ page.credito_capa }}</figcaption>{% endif %}</figure>{% endif %}
   <div class="texto">{{ content }}</div>
   {% if page.original and page.original != "" %}<p class="original">Publicado originalmente no <a href="{{ page.original }}">Substack</a>.</p>{% endif %}
-  <p class="voltar"><a href="{{ '/criticas/' | relative_url }}">Ver todas as críticas</a></p>
+  <p class="voltar"><a href="{{ '/criticas/' | relative_url }}">{% if page.lang == "en" %}See all reviews (in Portuguese){% else %}Ver todas as críticas{% endif %}</a></p>
 </article>

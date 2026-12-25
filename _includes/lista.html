@@ -1,9 +1,9 @@
 <ul class="lista">
 {% for p in include.posts limit: include.limite %}<li><a href="{{ p.url | relative_url }}">
-  {% if p.capa and p.capa != "" %}<img src="{{ p.capa | prepend: '/imagens/' | relative_url }}" alt="" loading="lazy">{% endif %}
+  {% include achar.html nome=p.imagem_lista %}{% if p.capa and p.capa != "" %}{% assign achado = p.capa | prepend: "/imagens/" %}{% endif %}{% if achado %}<img src="{{ achado | relative_url }}" alt="" loading="lazy">{% endif %}
   <div><h3>{{ p.title }}</h3>
   {% if p.filme %}<p class="ficha">{% include ficha.html p=p %}</p>{% endif %}
   {% if p.resumo %}<p>{{ p.resumo }}</p>{% elsif p.subtitulo %}<p>{{ p.subtitulo }}</p>{% elsif p.filmes %}<p class="ficha">{% for f in p.filmes %}<cite>{{ f.nome }}</cite>{% if f.direcao %}, de {{ f.direcao }}{% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}</p>{% endif %}
   {% if p.autor %}<p class="autoria">Por {{ p.autor }}</p>{% endif %}</div>
-</a></li>{% endfor %}
+</a>{% if p.traducao %}<p class="traducao"><a href="{{ p.traducao | relative_url }}" lang="en" hreflang="en">Read in English</a></p>{% endif %}</li>{% endfor %}
 </ul>

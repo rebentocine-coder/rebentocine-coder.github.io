@@ -5,12 +5,6 @@ layout: default
   <h1><span class="so-leitor">{{ site.title }}</span>{% include abertura.svg %}</h1>
   <p class="slogan">{{ site.slogan }}</p>
 </section>
-<section class="faixa">
-  <h2>Críticas</h2>
-  {% if site.posts.size > 0 %}{% include lista.html posts=site.posts limite=4 %}
-  {% if site.posts.size > 4 %}<p class="voltar"><a href="{{ '/criticas/' | relative_url }}">Ver todas as críticas</a></p>{% endif %}
-  {% else %}<p>As primeiras críticas saem em breve.</p>{% endif %}
-</section>
 <section class="curso">
   {% include simbolo.svg %}
   <div>
@@ -18,4 +12,10 @@ layout: default
     <p>O novo curso de Rebento, para cinéfilos e para quem é ligado à ecologia.</p>
     <a class="botao" href="{{ '/curso/' | relative_url }}">Conhecer o curso</a>
   </div>
+</section>
+<section class="faixa">
+  <h2>Críticas</h2>
+  {% if site.posts.size > 0 %}{% include lista.html posts=site.posts limite=4 %}
+  {% if site.posts.size > 4 %}<p class="voltar"><a href="{{ '/criticas/' | relative_url }}">Ver todas as críticas</a></p>{% endif %}
+  {% else %}<p>As primeiras críticas saem em breve.</p>{% endif %}
 </section>
